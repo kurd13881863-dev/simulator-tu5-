@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap');
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0f14;overflow:hidden}
+#app{direction:rtl;font-family:Vazirmatn,Tahoma,sans-serif;color:#e8eef5;height:100vh;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto auto}
+#view{position:relative;min-height:0;overflow:hidden}
+#view>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#dock{background:#0f151d;border-top:1px solid #22303f;padding:6px 8px;display:grid;gap:6px}
+#cyls{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.cy{background:#17202c;border:2px solid #345;border-radius:9px;padding:3px 6px;font-size:11px;line-height:1.5;cursor:pointer;min-width:0}
+.cy b{margin-left:4px}
+.cy .s{font-weight:700}
+.cy small{display:block;font-size:9.5px;color:#9fb0c3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cy.sel{outline:2px solid #fff}
+#chart{width:100%;height:110px;background:#111a24;border:1px solid #2c3b4e;border-radius:9px}
+#info{max-height:58px;overflow:auto;font-size:12px;line-height:1.6;color:#d3deea}
+#panel{background:#131a24;border-top:1px solid #2a384a;padding:6px 8px;display:grid;gap:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid #3a4a5e;background:#1d2733;color:#e8eef5;font:inherit;font-size:14px;flex:1 1 auto;cursor:pointer}
+#start{background:#1c7c4a}#stop{background:#8a2b2b}
+button.on{background:#2b5fbf}
+input[type=range]{flex:1 1 140px;min-width:0;height:32px}
+#rd{font-size:12px;color:#b9c7d6;text-align:center}
+#rpmv{font-size:22px;color:#fff;font-variant-numeric:tabular-nums}
+#slv{min-width:4ch;text-align:center;font-variant-numeric:tabular-nums}
+.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.scroll>*{flex:0 0 auto}
+#more{display:grid;gap:6px}
+#panel.min #more{display:none}
+#tg{flex:0 0 52px}
+#panel.min #tg{transform:rotate(180deg)}
+@media(min-width:700px){#dock,#panel{padding-inline:max(8px,calc((100% - 760px)/2))}#info{max-height:44px}}
+
+html {
+  height: 100%;
+  background: 50% 50% no-repeat
+    url('data:image/svg+xml,<svg viewBox="-20 -5 60 40" width="140" xmlns="http://www.w3.org/2000/svg" opacity="0.2"><path d="M1 8l11-7 11 7v8l-11 7-11-7zm0 0l11 8 11-8m0 8L12 8 1 16M12 1v7m0 8v7" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><text x="-12" y="32" font-size="5" font-family="monospace" fill="currentColor">Built on CodePen</text></svg>');
+}
+html {
+  height: 100%;
+  background: 50% 50% no-repeat
+    url('data:image/svg+xml,<svg viewBox="-20 -5 60 40" width="140" xmlns="http://www.w3.org/2000/svg" opacity="0.2"><path d="M1 8l11-7 11 7v8l-11 7-11-7zm0 0l11 8 11-8m0 8L12 8 1 16M12 1v7m0 8v7" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"/><text x="-12" y="32" font-size="5" font-family="monospace" fill="currentColor">Built on CodePen</text></svg>');
+}
