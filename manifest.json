@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "Simulator TU5",
+  "short_name": "TU5",
+  "description": "Interactive TU5 engine simulator",
+  "lang": "fa",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#111111",
+  "theme_color": "#111111"
+}
