@@ -3,15 +3,14 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color"
-          content="#111111">
+    <meta name="theme-color" content="#111111">
+    <meta name="description" content="شبیه‌ساز تعاملی موتور TU5">
 
     <title>Simulator TU5</title>
 
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="./style.css">
 
     <!-- PWA Manifest -->
@@ -52,16 +51,11 @@
 
             <div class="row">
 
-                <button id="start">
-                    ▶ روشن
-                </button>
+                <button id="start">▶ روشن</button>
 
-                <button id="stop">
-                    ■ خاموش
-                </button>
+                <button id="stop">■ خاموش</button>
 
-                <button id="tg"
-                        aria-label="جمع/باز کردن ابزارها">
+                <button id="tg" aria-label="جمع/باز کردن ابزارها">
                     ⌄
                 </button>
 
@@ -100,25 +94,15 @@
 
                 <div class="row scroll">
 
-                    <button data-v="def">
-                        پیش‌فرض
-                    </button>
+                    <button data-v="def">پیش‌فرض</button>
 
-                    <button data-v="front">
-                        روبه‌رو
-                    </button>
+                    <button data-v="front">روبه‌رو</button>
 
-                    <button data-v="side">
-                        جانبی
-                    </button>
+                    <button data-v="side">جانبی</button>
 
-                    <button data-v="top">
-                        بالا
-                    </button>
+                    <button data-v="top">بالا</button>
 
-                    <button data-v="close">
-                        نزدیک
-                    </button>
+                    <button data-v="close">نزدیک</button>
 
                 </div>
 
@@ -128,36 +112,21 @@
                         داخل موتور
                     </button>
 
-                    <button id="chb">
-                        نمودار
-                    </button>
+                    <button id="chb">نمودار</button>
 
-                    <button id="exb">
-                        انفجاری
-                    </button>
+                    <button id="exb">انفجاری</button>
 
-                    <button id="snd" class="on">
-                        صدا
-                    </button>
+                    <button id="snd" class="on">صدا</button>
 
-                    <select id="sp"
-                            aria-label="سرعت نمایش">
+                    <select id="sp" aria-label="سرعت نمایش">
 
-                        <option value="5">
-                            کند ۱/۵
-                        </option>
+                        <option value="5">کند ۱/۵</option>
 
-                        <option value="20" selected>
-                            کند ۱/۲۰
-                        </option>
+                        <option value="20" selected>کند ۱/۲۰</option>
 
-                        <option value="50">
-                            کند ۱/۵۰
-                        </option>
+                        <option value="50">کند ۱/۵۰</option>
 
-                        <option value="100">
-                            کند ۱/۱۰۰
-                        </option>
+                        <option value="100">کند ۱/۱۰۰</option>
 
                     </select>
 
@@ -169,41 +138,38 @@
 
     </div>
 
-    <!-- Register Service Worker -->
+    <!-- Service Worker Registration -->
     <script>
-        if ("serviceWorker" in navigator) {
+    if ("serviceWorker" in navigator) {
 
-            window.addEventListener("load", function () {
+        window.addEventListener("load", function () {
 
-                navigator.serviceWorker
-                    .register("./service-worker.js")
-                    .then(function (registration) {
+            navigator.serviceWorker
+                .register("./service-worker.js")
+                .then(function (registration) {
 
-                        console.log(
-                            "TU5 Service Worker registered:",
-                            registration.scope
-                        );
+                    console.log(
+                        "TU5 Service Worker registered:",
+                        registration.scope
+                    );
 
-                    })
-                    .catch(function (error) {
+                })
+                .catch(function (error) {
 
-                        console.error(
-                            "Service Worker registration failed:",
-                            error
-                        );
+                    console.error(
+                        "TU5 Service Worker registration failed:",
+                        error
+                    );
 
-                    });
+                });
 
-            });
+        });
 
-        }
+    }
     </script>
 
-    <!-- Main Simulator -->
-    <script
-        type="module"
-        src="./script.js">
-    </script>
+    <!-- Main Simulator JavaScript -->
+    <script type="module" src="./script.js"></script>
 
 </body>
 </html>
