@@ -10,18 +10,14 @@
     <meta name="theme-color"
           content="#111111">
 
-    <meta name="description"
-          content="شبیه‌ساز تعاملی موتور TU5">
-
     <title>Simulator TU5</title>
+
+    <link rel="stylesheet" href="./style.css">
 
     <!-- PWA Manifest -->
     <link rel="manifest" href="./manifest.json">
 
-    <!-- Stylesheet -->
-    <link rel="stylesheet" href="./style.css">
-
-    <!-- Three.js Import Map -->
+    <!-- Three.js -->
     <script type="importmap">
     {
         "imports": {
@@ -37,7 +33,7 @@
 
     <div id="app">
 
-        <!-- Engine 3D View -->
+        <!-- 3D Engine View -->
         <div id="view"></div>
 
         <!-- Information Dock -->
@@ -84,9 +80,7 @@
             <!-- RPM Control -->
             <div class="row">
 
-                <label for="sl">
-                    دور هدف
-                </label>
+                <label for="sl">دور هدف</label>
 
                 <input
                     id="sl"
@@ -146,7 +140,6 @@
                         صدا
                     </button>
 
-                    <!-- Animation Speed -->
                     <select id="sp"
                             aria-label="سرعت نمایش">
 
@@ -176,7 +169,37 @@
 
     </div>
 
-    <!-- Main JavaScript -->
+    <!-- Register Service Worker -->
+    <script>
+        if ("serviceWorker" in navigator) {
+
+            window.addEventListener("load", function () {
+
+                navigator.serviceWorker
+                    .register("./service-worker.js")
+                    .then(function (registration) {
+
+                        console.log(
+                            "TU5 Service Worker registered:",
+                            registration.scope
+                        );
+
+                    })
+                    .catch(function (error) {
+
+                        console.error(
+                            "Service Worker registration failed:",
+                            error
+                        );
+
+                    });
+
+            });
+
+        }
+    </script>
+
+    <!-- Main Simulator -->
     <script
         type="module"
         src="./script.js">
