@@ -1,60 +1,186 @@
-<!DOCTYPE html><html lang="fa" dir="rtl">
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111111">  <title>Simulator TU5</title>  <link rel="stylesheet" href="./style.css">
-  <link rel="manifest" href="./manifest.json">  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color"
+          content="#111111">
+
+    <meta name="description"
+          content="شبیه‌ساز تعاملی موتور TU5">
+
+    <title>Simulator TU5</title>
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="./manifest.json">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="./style.css">
+
+    <!-- Three.js Import Map -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
     }
-  }
-  </script></head><body><div id="app">
-  <div id="view"></div>  <div id="dock">
-    <div id="cyls"></div>
-    <canvas id="chart" hidden></canvas>
-    <div id="info"></div>
-  </div>  <div id="panel">
-    <div class="row">
-      <button id="start">▶ روشن</button>
-      <button id="stop">■ خاموش</button>
-      <button id="tg" aria-label="جمع/باز کردن ابزارها">⌄</button>
-    </div><div id="rd">
-  <b id="rpmv">0</b> دور/دقیقه · میل‌لنگ
-  <span id="ang">0°</span>
-</div>
+    </script>
 
-<div class="row">
-  <label for="sl">دور هدف</label>
-  <input id="sl" type="range" min="800" max="6500" step="50" value="1200">
-  <span id="slv">1200</span>
-</div>
+</head>
 
-<div id="more">
-  <div class="row scroll">
-    <button data-v="def">پیش‌فرض</button>
-    <button data-v="front">روبه‌رو</button>
-    <button data-v="side">جانبی</button>
-    <button data-v="top">بالا</button>
-    <button data-v="close">نزدیک</button>
-  </div>
+<body>
 
-  <div class="row scroll">
-    <button id="cut" class="on">داخل موتور</button>
-    <button id="chb">نمودار</button>
-    <button id="exb">انفجاری</button>
-    <button id="snd" class="on">صدا</button>
+    <div id="app">
 
-    <select id="sp" aria-label="سرعت نمایش">
-      <option value="5">کند ۱/۵</option>
-      <option value="20" selected>کند ۱/۲۰</option>
-      <option value="50">کند ۱/۵۰</option>
-      <option value="100">کند ۱/۱۰۰</option>
-    </select>
-  </div>
-</div>
+        <!-- Engine 3D View -->
+        <div id="view"></div>
 
-  </div>
-</div><script type="module" src="./script.js"></script></body>
+        <!-- Information Dock -->
+        <div id="dock">
+
+            <div id="cyls"></div>
+
+            <canvas id="chart" hidden></canvas>
+
+            <div id="info"></div>
+
+        </div>
+
+        <!-- Control Panel -->
+        <div id="panel">
+
+            <div class="row">
+
+                <button id="start">
+                    ▶ روشن
+                </button>
+
+                <button id="stop">
+                    ■ خاموش
+                </button>
+
+                <button id="tg"
+                        aria-label="جمع/باز کردن ابزارها">
+                    ⌄
+                </button>
+
+            </div>
+
+            <!-- RPM Display -->
+            <div id="rd">
+
+                <b id="rpmv">0</b>
+                دور/دقیقه · میل‌لنگ
+
+                <span id="ang">0°</span>
+
+            </div>
+
+            <!-- RPM Control -->
+            <div class="row">
+
+                <label for="sl">
+                    دور هدف
+                </label>
+
+                <input
+                    id="sl"
+                    type="range"
+                    min="800"
+                    max="6500"
+                    step="50"
+                    value="1200"
+                >
+
+                <span id="slv">1200</span>
+
+            </div>
+
+            <!-- Additional Controls -->
+            <div id="more">
+
+                <div class="row scroll">
+
+                    <button data-v="def">
+                        پیش‌فرض
+                    </button>
+
+                    <button data-v="front">
+                        روبه‌رو
+                    </button>
+
+                    <button data-v="side">
+                        جانبی
+                    </button>
+
+                    <button data-v="top">
+                        بالا
+                    </button>
+
+                    <button data-v="close">
+                        نزدیک
+                    </button>
+
+                </div>
+
+                <div class="row scroll">
+
+                    <button id="cut" class="on">
+                        داخل موتور
+                    </button>
+
+                    <button id="chb">
+                        نمودار
+                    </button>
+
+                    <button id="exb">
+                        انفجاری
+                    </button>
+
+                    <button id="snd" class="on">
+                        صدا
+                    </button>
+
+                    <!-- Animation Speed -->
+                    <select id="sp"
+                            aria-label="سرعت نمایش">
+
+                        <option value="5">
+                            کند ۱/۵
+                        </option>
+
+                        <option value="20" selected>
+                            کند ۱/۲۰
+                        </option>
+
+                        <option value="50">
+                            کند ۱/۵۰
+                        </option>
+
+                        <option value="100">
+                            کند ۱/۱۰۰
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Main JavaScript -->
+    <script
+        type="module"
+        src="./script.js">
+    </script>
+
+</body>
 </html>
